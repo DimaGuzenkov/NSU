@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  .s {
+    z-index: 100000;
+    position: relative;
+  }
+</style>
+<script src="/static/scriptOfExam.js"></script>
+<div class="textzad">
+<h1 id="taskName">{{taskName}}</h1>
+<img class="photozadbig s" src="../static/font/{{taskName}}.jpg">
+<a href="/sendExercise?idt={{taskId}}&new=1">Обновить условие</a>
+<h2>Условие:</h2>
+<p id="text">{{text}}</p>
+{% if variables %}
+<p>Определите \({{unknown}}\) в \({{unknownUnit}}\), если:</p>
+{% for variable in variables %}
+<p>\({{variable.name}}\) = {{variable.value}} \({{variable.unit}}\)</p>
+{% endfor %}
+<p>Ответ округлите до сотых.</p>
+{% else %}
+<p>Определите \({{unknown}}\).</p>
+{% endif %}
+</div>
+<span name="answer" id="answer" class="answer"></span>
+<button id="submit" class="but2">Ответить</button>
+
+<div id="concl"></div>
+{% endblock %}

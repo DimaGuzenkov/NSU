@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="registerbtn">
+<h1>Войти в аккаунт</h1><br>
+<form action="/login" method="POST">
+    <input class="" type="email" placeholder="Введите вашу почту" name="email" autocomplete="off">
+    <input class="" type="password" placeholder="Введите ваш пароль" name="password">
+    {% if not message %}
+    <h4 style="color: red;">Неверная почта или пароль</h4>
+    {% endif %}
+    <label>
+        <input type="checkbox" name="remember">
+    <span></span>
+    <p class="textu">Запомнить меня</p>
+    </label>
+    
+    <button class="signin"><p class="regtext">Войти</p></button>
+</form>
+</div>
+{% endblock %}

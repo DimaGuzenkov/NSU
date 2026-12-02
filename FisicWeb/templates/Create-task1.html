@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<style type="text/css">
+	.f {
+		width: 5%;
+	}
+	.inl {
+		display: inline-block;
+	}
+	.text {
+		width: 500px;
+	}
+
+</style>
+<script src="/static/scriptOfCreate.js"></script>
+<script type="text/-jquery-tmpl" id="template">
+	<li>
+		<input type="text" name="name" class="f" value=${a}>
+		<input type="text" name="unit" class="f" value=${b}>
+		<input type="text" name="min" class="f" value=${c}>
+		<input type="text" name="max" class="f" value=${d}>
+		<input type="text" name="formula" value=${e}>
+		<input type="text" name="prec" class="f" value=${f}>
+	</li>
+</script>
+<form action="/createTask?idt={{id}}" id="form" method="POST" enctype="multipart/form-data">
+	<input type="text" id="name" class="inl" name="name">
+	<select id="grade" class="inl" name="grade">
+		<option disabled></option>
+		<option value="7">7 класс</option>
+		<option value="8">8 класс</option>
+		<option value="9">9 класс</option>
+		<option value="10">10 класс</option>
+		<option value="11">11 класс</option>
+	</select>
+	<input type="file" name="img" id="img">
+	<select id="section" name="section">
+		{% for i in sec %}
+		<option value={{i[0]}}>{{i[1]}}</option>
+		{% endfor %}
+	</select>
+	<textarea class="text" name="text"></textarea>
+	<input type="hidden" value="{{id}}" id="id">
+	<input type="hidden" name="variables" id="variables">
+</form>
+<ul id="var" class="inl"></ul>
+<button id="plus" class="inl">+</button>
+<button id="minus">-</button>
+{% if id=="" %}
+<button id="rest">Добавить задачу</button>
+{% else %}
+<button id="rest">Сохранить изменения</button>
+{% endif %}
+{% endblock %}

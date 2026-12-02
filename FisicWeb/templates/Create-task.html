@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block content %}
+<style type="text/css">
+	.m{
+		width: 50.65px;
+		height: 50.65px;
+		border: 1px solid darkgray;
+	}
+	.mq-nthroot{
+		position: relative;
+		top: 1px;
+	}
+</style>
+<script src="static/scriptOfCreate.js"></script>
+<script type="text/-jquery-tmpl" id="template2">
+	<button class="m" value="${latex}" id="${id}"></button>
+</script>
+<script type="text/-jquery-tmpl" id="template1">
+	<div class="tab">
+<button class="tablinks"  value="tab1">Функции</button>
+<button class="tablinks"  value="tab2">Переменные</button>
+<button class="tablinks"  value="tab3">Константы</button>
+</div>
+<div id="tab1" class="ctab1 tabcontent">
+</div>
+<div id="tab2" class="tabcontent">
+</div>
+<div id="tab3" class="tabcontent">
+</div>
+</script>
+<script type="text/-jquery-tmpl" id="template">
+	<li>
+
+		<span name="name" class="f2"></span>
+		<span name="unit" class="f2"></span>
+		<input type="text" placeholder="min" name="min" class="f" value=${c} >
+		<input type="text" placeholder="max" name="max" class="f" value=${d} >
+		<span name="formula" class="d"></span>
+		<button id="ydal3"></button>
+<label class="knew3" for="ydal2"></label>
+		<input type="text" placeholder="окр. до" name="prec" class="f3" value=${f}>
+		<p class="pper" title="удаление строки"><button id="ydal"></button></p>
+<label class="knew" for="ydal"></label> 
+		<button id="ydal2"></button>
+<label class="knew2" for="ydal2"></label>
+		<div class="friends" name="friend">
+
+
+</div>
+
+	</li>
+</script>
+<form action="/createTask?idt={{id}}" id="form" method="POST" enctype="multipart/form-data">
+
+	<input type="text" id="name" class="nametask" name="name" placeholder="Имя задачи">
+	<select id="section" name="section" class="grade">
+		{% for i in sec %}
+		<option value={{i[0]}}>{{i[1]}}</option>
+		{% endfor %}
+	</select>
+	<select id="grade" name="grade" class="grade">
+		<option disabled></option>
+		<option value="7">7 класс</option>
+		<option value="8">8 класс</option>
+		<option value="9">9 класс</option>
+		<option value="10">10 класс</option>
+		<option value="11">11 класс</option>
+	</select>
+	<p class="pper" title="добавление переменной"><button id="plus" class="k">+</button></p>
+	<input type="file" name="img" id="img" style="display: none;" class="filein" accept="image/*" onchange="previewFile()" />
+	<label class="filein" onmouseover="changeItem()" onmouseout="rechangeItem()" for="img"></label>
+	{% if id=="" %}
+<p class="pper" title="добавить задачу"><button id="rest" class="k2">Добавить</button></p>
+{% else %}
+<p class="pper" title="сохранить изменения"><button id="rest" class="k2">Сохранить</button></p>
+
+{% endif %}
+	<style>
+      .pper{
+        float: left;
+      }
+    </style>
+    <div class="frends">
+	<textarea name="text" class="textar" placeholder="Текст задачи"></textarea>
+	<img class="downimg" src="static/font/favicon.png">
+	</div>
+	<input type="hidden" value="{{id}}" id="id">
+	<input type="hidden" name="variables" id="variables">
+</form>
+
+
+<ul id="var" class="inl"></ul>
+<!-- <button id="plus" class="inl">+</button> -->
+<!-- <button id="minus">-</button> -->
+
+<!-- <button id="edvar">Переменная</button> -->
+{% endblock %}

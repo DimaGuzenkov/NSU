@@ -1,0 +1,61 @@
+# === Системные файлы ===
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# === Логи и кэш ===
+*.log
+*.log.*
+.cache/
+.npm/
+.eslintcache
+
+# === Зависимости (Packages) ===
+node_modules/
+bower_components/
+jspm_packages/
+.pnp/
+.pnp.js
+
+# === Папки сборки и компиляции ===
+dist/
+build/
+out/
+bin/
+obj/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# === Секреты и переменные окружения ===
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# === Настройки сред разработки (IDEs) ===
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+
+# JetBrains (WebStorm, PhpStorm, PyCharm, Idea и др.)
+.idea/
+__pycache__/*
+venv/*
+
+# Обычные текстовые редакторы
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

@@ -1,0 +1,554 @@
+style.css
+
+/* Указываем box sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Убираем внутренние отступы */
+ul[class],
+ol[class] {
+  padding: 0;
+}
+
+/* Убираем внешние отступы */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+ul[class],
+ol[class],
+li,
+figure,
+figcaption,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Выставляем основные настройки по-умолчанию для body */
+body {
+  min-height: 100vh;
+  scroll-behavior: smooth;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+
+/* Удаляем стандартную стилизацию для всех ul и il, у которых есть атрибут class*/
+ul[class],
+ol[class] {
+  list-style: none;
+}
+
+/* Элементы a, у которых нет класса, сбрасываем до дефолтных стилей */
+a:not([class]) {
+  text-decoration-skip-ink: auto;
+}
+
+/* Упрощаем работу с изображениями */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Указываем понятную периодичность в потоке данных у article*/
+article > * + * {
+  margin-top: 1em;
+}
+
+/* Наследуем шрифты для инпутов и кнопок */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+
+body{
+  background: url(font/formuly-po-matematike-i-fizike_-instrukcija-po-zapominaniju.jpg);
+}
+
+.infa{
+  background-color: rgb(230, 230, 230);
+  border-radius: 15px;
+  box-shadow: 0 0 100px #000;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 25px;
+  margin-top: 25px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+  overflow: hidden;
+}
+
+.registerbtn {
+  background-color: #0080FF;
+  color: white;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 15px;
+  padding:15px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  width: 90%;
+}
+
+input[type=email] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 20px 0;
+  border: none;
+  background: #f1f1f1;
+}
+
+input[type=email]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+input[type=password] {
+  width: 100%;
+  padding: 15px;
+  margin: 5px 0 20px 0;
+  border: none;
+  background: #f1f1f1;
+}
+.namesur{
+  width: 38.94%;
+  padding: 15px;
+  margin: 5px 25px 20px 0;
+  border: none;
+  background: #f1f1f1;
+  float: left;
+}
+.namesur:focus{
+  background-color: #ddd;
+  outline: none;
+}
+.namesur2{
+  width: 38.94%;
+  padding: 15px;
+  margin: 5px 25px 20px 0;
+  border: none;
+  background: #f1f1f1;
+  float: left;
+}
+.namesur2:focus{
+  background-color: #ddd;
+  outline: none;
+}
+.status{
+  margin: 5px 0 20px 0;
+  height: 54px;
+  width: 120px;
+  padding: 15px;
+  float: left;
+  border: none;
+  background: #f1f1f1;
+}
+.status:focus{
+  background-color: #ddd;
+  outline: none;
+}
+input[type=password]:focus {
+  background-color: #ddd;
+  outline: none;
+}
+
+.signin {
+  background-color: #f1f1f1;
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+  height: 40px;
+  width: 200px;
+  border: none;
+  border-radius: 30px;
+}
+
+.signin:hover{
+  background-color: #FFCC99;
+}
+
+.regtext{
+  text-align: center;
+  font-weight: 500;
+  margin-top: 5px;
+}
+
+.menu{
+  background: linear-gradient(to right,#81BFFD,#0080FF);
+  height: 45px;
+  position: sticky;
+  top: 0;
+}
+
+.t1{
+  float: right;
+  color: white;
+  margin-top: 9px;
+  margin-right: 15px;
+}
+.t2{
+  margin-top: 9px;
+  margin-right: 40px;
+}
+.t3{
+  float: left;
+  color: white;
+  margin-top: 9px;
+  margin-left: 15px;
+}
+
+.question_list{
+  margin-left: auto;
+  margin-right: auto;
+  padding-right: 32px;
+}
+.list2{
+  font-size: 35px;
+}
+ul { 
+  list-style: none; 
+}
+#list {
+}
+#list > li {
+}
+#list > li > ul {
+    display: none;
+}
+#list{
+  width: 100%;
+}
+
+.question_question {
+  font-family: Avantgarde, TeX Gyre Adventor, URW Gothic L, sans-serif;
+  font-size: 1.5vw;
+  background: #81BFFD;
+  border-radius: 2vw;
+  width: 60vw;
+  text-align: center;
+  margin-top: 10px;
+  box-shadow: 0vw 0vw 1.3vw 0.1vw #c0bebe;
+  padding-top: 1vw;
+  padding-bottom: 0.7vw;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+.question_question:hover{
+  background: #C4E4FF;
+}
+
+.question_answer {
+    font-family: "PFAgoraSansPro-Regular";
+    font-size: 1.2vw;
+    padding: 1vw 1vw;
+    margin-right: 32px;
+}
+
+.but{
+  float: left;
+  background-color: #C0C0C0;
+  box-shadow: 0 0 15px #000;
+  border-radius: 15px;
+  height: 170px;
+  width: 170px;
+  margin-top: 15px;
+  margin-left: 25px;
+  margin-right: 25px;
+  margin-bottom: 25px;
+}
+
+.but:hover {
+  background-color: #E0E0E0;
+}
+
+.photozad{
+  box-shadow: 0 0 15px #000;
+  border-radius: 10px;
+  height: 100px;
+  width: 90%;
+  margin-top: 30px;
+  margin-left: 8.2px;
+}
+
+.textz{
+  text-align: center;
+  padding-top: 5px;
+}
+.textzad{
+  padding-left: 50px;
+  padding-right: 50px;
+}
+.regtext{
+  font-size: 20px;
+}
+.photozadbig{
+  float: right;
+  padding-top: 55px;
+  padding-left: 10px;
+  padding-bottom: 10px;
+  width: 250px;
+  transition: transform 2s;
+}
+h1{
+  text-align: center;
+}
+.photozadbig:hover{
+  transform: translateX(-100px) scale(2) translateY(17px);
+}
+.answer{
+  margin-left: 50px;
+  float: left;
+  margin-right: 20px;
+  min-height: 30px;
+  min-width: 200px;
+  margin-bottom: 10px;
+background-color: white;
+padding-top: 5px;
+  
+}
+.nametask{
+  margin-left: 10px;
+  float: left;
+  width: 146px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  background-color: white;
+}
+.but2{
+  background-color: #190033;
+  border-radius: 15px;
+  min-height: 30px;
+  min-width: 100px;
+  color: white;
+}
+label input {
+  display: none;
+}
+label span {/* <-- стилизируем новый */
+  height: 20px;
+  width: 20px;
+  display: inline-block;
+  background-color:#FFF;
+  padding-bottom: 22px;
+  margin-top: 3px;
+}
+[type=checkbox]:checked + span:before {/* <-- ставим иконку, когда чекбокс включен  */
+  content: '\2611';
+  font-size:15px;
+  float: left;
+}
+.textu{
+  float: right;
+  padding-left: 20px;
+}
+.grade{
+  height: 30px;
+  width: 100px;
+  margin-right: 10px;
+  float: left;
+  margin-bottom: 16px;
+  background-color: white;
+}
+.textar{
+  float: right;
+  display: block;
+  margin-right: 10px;
+  height: 76px;
+  width: 400px;
+}
+.f{
+  width: 7.38%;
+/*width: 53px;*/
+height: 30px;
+margin-top: 1px;
+margin-bottom: 10px;
+margin-left: 6px;
+font-style: italic;
+}
+.f2{
+width: 53px;
+min-height: 30px;
+margin-bottom: 10px;
+margin-left: 6px;
+background-color: white;
+padding-top: 5px;
+}
+.f3{
+width: 57px;
+height: 30px;
+margin-top: 1px;
+margin-bottom: 10px;
+margin-left: 6px;
+font-style: italic;
+} 
+.d{
+width: 255px;
+margin-left: 6px;
+min-height: 30px;
+margin-top: 1px;
+background-color: white;
+padding-top: 5px;
+margin-bottom: 10px;
+}
+.inl{
+  float: left;
+/*  width: 700px;*/
+}
+.k{
+  width: 30px;
+  margin-right: 10px;
+}
+.h{
+  float: left;
+  width: 60px;
+  margin-right: 10px;
+  margin-left: 10px;
+  margin-bottom: 10px;
+}
+table{
+  margin-left: 10px;
+  float: left;
+  margin-right: 10px;
+}
+th{
+  padding: 4px;
+  font-weight: 400;
+}
+.vard{
+  font-weight: 500;
+}
+
+.alphath{
+  font-weight: 500;
+}
+
+.g{
+  width: 114px;
+  height: 50px;
+  font-weight: 500;
+  text-align: left;
+  background-color: white;
+}
+#openFile{
+  display: none;
+}
+.filein{
+  background: url(font/file-earmark-arrow-down.svg);
+  height: 30px;
+  width: 30px;
+  float: left;
+}
+.downimg{
+position: relative;
+margin-right: 10px;
+width: 400px;
+height: 200px;
+float: right;
+bottom: 76px;
+display: none;
+} 
+.dlyag{
+  height: 100px;
+  float: left;
+  width: 114px;
+}
+.f:focus{
+  outline: 2px solid #81bed6;
+  border: 1px solid #5b83c9;
+  border-radius: 1px;
+}
+.knew{
+background: url(font/trash.svg);
+height:22px;
+width: 22px;
+margin-left: 6px;
+}
+#ydal{
+display: none;
+}
+.knew2{
+background: url(font/arrow-bar-up.svg);
+height: 22px;
+width: 22px;
+margin-left: 6px;
+/*float: left;*/
+}
+#ydal2{
+display: none;
+}
+.frends{
+  float: right;
+  width: 400px;
+  height: 10px;
+}
+.tab {
+width: 255px;
+height: 0;
+font-size: 12px;
+margin-top: -10px;
+margin-left: 296px;
+}
+
+.tab button {
+background-color: white;
+border: 1px solid #7d7878;
+width: 85px;
+height: 20px;
+outline: none;
+float: left;
+}
+
+.tab button:hover {
+background-color: #ddd;
+}
+
+.tab button.active {
+background-color: #ccc;
+}
+
+.tabcontent {
+font-size: 12px;
+width: 255px;
+display: none;
+margin-left: 296px;
+border: 1px solid #7d7878;
+border-top: none;
+background-color: white;
+
+}
+.ctab1{
+display: block;
+}
+.friends2{
+display: none;
+/*margin-top: -10px;*/
+}
+.k2{
+width: 147px;
+margin-right: 10px;
+}
+.knew3{
+background: url(font/arrow-down.svg);
+height: 17px;
+width: 13px;
+margin-left: 6px;
+position: relative;
+right: 10px;
+top: 8px;
+}
+#ydal3{
+display: none;
+}

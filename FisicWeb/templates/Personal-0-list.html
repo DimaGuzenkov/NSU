@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  th,td{
+    border: 1px solid black;
+  }
+  a:hover{
+    color: black;
+  }
+  a{
+    color: black;
+  }
+  .table1{
+    width: 280px;
+    height: 100px;
+  }
+  .table2{
+    width: 150px;
+    height: 100px;
+  }
+</style>
+<h1>{{username}}</h1>
+<table id="table" class="table1">
+	<tr>
+		<th class="alphath">Раздел</th>
+		<th class="alphath">Класс</th>
+		<th class="alphath">Название</th>
+	</tr>
+	{% for i in tasks %}
+	<tr><td>{{i[3]}}</td><td>{{i[2]}}</td><td><a href="createTask?idt={{i[0]}}">{{i[1]}}</a></td></tr>
+	{% endfor %}
+</table>
+<div class="dlyag">
+<a id="create" href="createTask"><button id="plus" class="g">Создание задач</button></a>
+<a href="signUp?id=1"><button id="plus" class="g">Добавление админов</button></a>
+</div>
+<table id="sec" class="table2">
+	<tr><th class="alphath">Список разделов</th></tr>
+	{% for i in sec %}
+	<tr><th>{{i}}</th></tr>
+	{% endfor %}
+</table>
+<div class="dlyag">
+<a href="signup?id=0"></a>
+<form action="" method="POST">
+	<input type="text" name="newSec" class="g">
+	<button class="g">Добавить раздел</button>
+</form>
+</div>
+{% if mas %}
+<p style="color: red">Такой раздел уже существует
+{% endif %}
+<!-- <a id="create" href="createTask">Добавить задачу</a> -->
+{% endblock %}

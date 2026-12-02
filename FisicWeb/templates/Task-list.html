@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<script src="/static/scriptOfTasks.js"></script>
+<style>
+	.vlass{
+		text-decoration:none;
+		color: black;
+	}
+	.vlass:hover{
+		color: black;
+	}
+</style>
+<script type="text/-jquery-tmpl" id="template1">
+	<a class="but vlass" href="sendExercise?idt=${id}">
+		<img src="/static/font/${name}.jpg" class="photozad">
+		<h5 class="textz">${name}</h5>
+	</a>
+	<!-- <div class="div"></div> -->
+</script>
+
+<script type="text/-jquery-tmpl" id="template">
+  <li class="question_question">
+    <h1 class="list2">${section} класс</h1>
+    <ul id=${id}></ul>
+  </li>
+</script>
+
+<h1>{{section}}</h1>
+<div class="question_list">
+    <ul id="list"></ul>
+</div>
+{% endblock %}

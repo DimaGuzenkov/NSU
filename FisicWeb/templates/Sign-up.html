@@ -1,0 +1,41 @@
+{% extends "base.html" %}}
+{% block content %}
+<script type="text/javascript">
+  $(function(){
+    socket = io();
+
+    $("#form").submit(function(event){
+      socket.emit("checkEmail", $("email").text());
+
+      socket.on("checkEmail", function(check){
+        if (!check) {
+          event.preventDefault();
+        }
+      })
+    })
+  })
+</script>
+
+
+<div class="registerbtn">
+<h1>Регистрация</h1><br>
+<h5>Пожалуйста заполните эту форму, чтобы создать учетную запись</h5>
+<form action="/signUp" method="POST" id="form">
+    <input type="text" name="name" placeholder="Введите ваше имя" autocomplete="off" class="namesur">
+    <input type="text" name="surname" placeholder="Введите вашу фамилию" autocomplete="off" class="namesur2">
+    <select name="status" class="status">
+      {% if admin %}
+      <option value="0">Админ</option>
+      {% else %}
+      <option disabled selected>Выберите ваш статус:</option>
+      <option value="2">Ученик</option>
+      <option value="1">Учитель</option>
+      {% endif %}
+    </select><br>
+    <input class="" type="email" placeholder="Введите вашу почту" name="email" autocomplete="off">
+    <input class="" type="password" placeholder="Введите ваш пароль" name="password">
+    <input class="" type="password" placeholder="Повторите ваш пароль" name="password">
+    <button class="signin"><p class="regtext">Зарегистрироваться</p></button>
+</form>
+</div>
+{% endblock %}
