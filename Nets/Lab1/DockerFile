@@ -1,0 +1,4 @@
+FROM openjdk:8-jre-slim
+COPY Multicast.java .
+RUN javac Multicast.java
+CMD ["java", "Multicast", "224.0.0.1", "8888"]

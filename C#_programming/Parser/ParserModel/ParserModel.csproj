@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <Compile Include="..\..\..\MTK\ANTLR\Generated\PrintGrammarBaseListener.cs">
+        <Link>Antlr\PrintGrammarBaseListener.cs</Link>
+      </Compile>
+      <Compile Include="..\..\..\MTK\ANTLR\Generated\PrintGrammarLexer.cs">
+        <Link>Antlr\PrintGrammarLexer.cs</Link>
+      </Compile>
+      <Compile Include="..\..\..\MTK\ANTLR\Generated\PrintGrammarListener.cs">
+        <Link>Antlr\PrintGrammarListener.cs</Link>
+      </Compile>
+      <Compile Include="..\..\..\MTK\ANTLR\Generated\PrintGrammarParser.cs">
+        <Link>Antlr\PrintGrammarParser.cs</Link>
+      </Compile>
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
+    </ItemGroup>
+
+</Project>
