@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: lab4-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: dev
+      POSTGRES_DB: lab4
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev -d lab4"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  lab4:
+    build:
+      dockerfile: Dockerfile
+    container_name: lab4-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Lab4Db: "Host=postgres;Port=5432;Database=lab4;Username=dev;Password=dev"
+    stdin_open: true   # чтобы Console.ReadLine() работал
+    tty: true
+
+volumes:
+  postgres-data:

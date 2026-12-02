@@ -1,0 +1,40 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATMCore", "ATMCore\ATMCore.csproj", "{89217251-46DF-4D3B-B405-7246402AEAB1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATMCore.Test", "ATMCore.Test\ATMCore.Test.csproj", "{51C8DF44-5CF2-47EE-A59C-6D598BB3F699}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATMView", "ATMView\ATMView.csproj", "{C5C068EE-5182-4637-9BAC-AC6064423ED0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATMViewModel.Test", "ATMViewModel.Test\ATMViewModel.Test.csproj", "{0A29B2DC-D874-4695-B2DE-94B40A5D3090}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ATMViewModel", "ATMViewModel\ATMViewModel.csproj", "{33CBEADA-54A9-4EAC-9C80-65622B074BF6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89217251-46DF-4D3B-B405-7246402AEAB1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89217251-46DF-4D3B-B405-7246402AEAB1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89217251-46DF-4D3B-B405-7246402AEAB1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89217251-46DF-4D3B-B405-7246402AEAB1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{51C8DF44-5CF2-47EE-A59C-6D598BB3F699}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{51C8DF44-5CF2-47EE-A59C-6D598BB3F699}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{51C8DF44-5CF2-47EE-A59C-6D598BB3F699}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{51C8DF44-5CF2-47EE-A59C-6D598BB3F699}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C5C068EE-5182-4637-9BAC-AC6064423ED0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C5C068EE-5182-4637-9BAC-AC6064423ED0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C5C068EE-5182-4637-9BAC-AC6064423ED0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C5C068EE-5182-4637-9BAC-AC6064423ED0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A29B2DC-D874-4695-B2DE-94B40A5D3090}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A29B2DC-D874-4695-B2DE-94B40A5D3090}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A29B2DC-D874-4695-B2DE-94B40A5D3090}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A29B2DC-D874-4695-B2DE-94B40A5D3090}.Release|Any CPU.Build.0 = Release|Any CPU
+		{33CBEADA-54A9-4EAC-9C80-65622B074BF6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{33CBEADA-54A9-4EAC-9C80-65622B074BF6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{33CBEADA-54A9-4EAC-9C80-65622B074BF6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{33CBEADA-54A9-4EAC-9C80-65622B074BF6}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
