@@ -1,0 +1,12 @@
+{
+  "name": "game-of-magic",
+  "version-string": "1.0.0",
+  "dependencies": [
+    "sdl2",
+    "sdl2-image",
+    "sdl2-ttf",
+    "nlohmann-json",
+    "boost-container-hash",
+    "gtest"
+  ]
+}

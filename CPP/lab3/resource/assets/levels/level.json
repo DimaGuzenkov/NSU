@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "map": {
+    "width": 200,
+    "height": 200
+  },
+  "objects": [
+    {
+      "type": "player",
+      "x": 5.0,
+      "y": 3.0,
+      "angle": 1.56,
+      "speed": 10,
+      "hp": 10
+    },
+    {
+      "type": "enemy",
+      "x": 50.0,
+      "y": 50.0,
+      "hp": 5,
+      "speed": 5
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 0.5,
+      "y": 100,
+      "width": 1,
+      "depth": 198,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 199.5,
+      "y": 100,
+      "width": 1,
+      "depth": 198,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 100,
+      "y": 0.5,
+      "width": 198,
+      "depth": 1,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 100,
+      "y": 199.5,
+      "width": 198,
+      "depth": 1,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 15.0,
+      "y": 25.0,
+      "width": 1.0,
+      "depth": 30.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 30.0,
+      "y": 40.0,
+      "width": 20.0,
+      "depth": 1.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 40.0,
+      "y": 55.0,
+      "width": 1.0,
+      "depth": 25.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 55.0,
+      "y": 60.0,
+      "width": 20.0,
+      "depth": 1.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 65.0,
+      "y": 40.0,
+      "width": 1.0,
+      "depth": 30.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "parallelepiped",
+      "x": 80.0,
+      "y": 45.0,
+      "width": 25.0,
+      "depth": 1.0,
+      "height": 10,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "cylinder",
+      "x": 20.0,
+      "y": 10.0,
+      "radius": 2.0,
+      "height": 15.0,
+      "texture": -16776961
+    },
+    {
+      "type": "wall",
+      "shape": "cylinder",
+      "x": 8.0,
+      "y": 8.0,
+      "radius": 1.2,
+      "height": 15.0,
+      "texture": -16776961
+    }
+  ]
+}

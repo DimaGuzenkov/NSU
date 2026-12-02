@@ -1,0 +1,33 @@
+{
+  "window": {
+    "title": "Game of Magic",
+    "width": 600,
+    "height": 600,
+    "fullscreen": false,
+    "vsync": true
+  },
+  "settings": {
+    "fov": 60,
+    "visibility_range": 255,
+    "mouse_sensitivity": 0.003
+  },
+  "resources": {
+    "fonts": {
+      "button_font": {
+        "path": "resource/assets/font/pixel_font.ttf",
+        "defaultSize": 36
+      },
+      "title_font": {
+        "path": "resource/assets/font/pixel_font.ttf",
+        "defaultSize": 48
+      }
+    },
+    "textures": {
+      "background": "resource/assets/textures/Background.png",
+      "button": "resource/assets/textures/Background.png"
+    },
+    "levels": {
+      "level1": "resource/assets/levels/level.json"
+    }
+  }
+}
