@@ -1,0 +1,30 @@
+# Игнорируем результаты сборки
+[Bb]in/
+[Oo]bj/
+
+# Игнорируем файлы пользователя и настройки Visual Studio
+*.user
+*.sln
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+
+# Игнорируем пакеты NuGet
+packages/
+.idea/
+
+# Игнорируем файлы, создаваемые ReSharper или другими инструментами
+_ReSharper*/
+*.DotSettings.user
+
+# Игнорируем файлы БД SQL Server (если они есть)
+*.mdf
+*.ldf
+
+# Игнорируем системные файлы Windows
+Thumbs.db
+Desktop.ini
+
+# Игнорируем служебные файлы macOS
+.DS_Store
