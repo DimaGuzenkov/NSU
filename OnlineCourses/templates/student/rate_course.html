@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Оценка курса: {{ course.title }}</h2>
+<form method="POST">
+    {% if form.errors %}
+  <div class="alert alert-danger">
+    <ul>
+    {% for field, errors in form.errors.items() %}
+      <li><strong>{{ form[field].label }}:</strong> {{ errors|join(', ') }}</li>
+    {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.rating.label(class="form-label") }}
+        {{ form.rating(class="form-select") }}
+    </div>
+    <div class="mb-3">
+        {{ form.comment.label(class="form-label") }}
+        {{ form.comment(class="form-control", rows=4) }}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('student.course_detail', course_id=course.id) }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

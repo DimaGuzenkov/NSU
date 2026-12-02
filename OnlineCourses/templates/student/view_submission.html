@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Просмотр ответа: {{ assignment.title }}</h2>
+<p><strong>Дата отправки:</strong> {{ submission.submission_date.strftime('%d.%m.%Y %H:%M') }}</p>
+<p><strong>Статус:</strong>
+    <span class="badge
+        {% if submission.status == 'draft' %}bg-secondary
+        {% elif submission.status == 'submitted' %}bg-primary
+        {% elif submission.status == 'chacking' %}bg-warning
+        {% elif submission.status == 'graded' %}bg-success
+        {% else %}bg-dark{% endif %}">
+        {{ submission.status }}
+    </span>
+</p>
+
+<hr>
+
+<h3>Ваш ответ:</h3>
+<div class="border p-3 mb-3" style="white-space: pre-wrap;">
+    {{ submission.answer_text or '<em>Текст не указан</em>'|safe }}
+</div>
+
+{% if submission.files %}
+    <p><strong>Прикреплённые файлы:</strong></p>
+    <ul>
+        {% for sf in submission.files %}
+            <li><a href="{{ url_for('download_file', file_id=sf.file.id) }}" target="_blank">{{ sf.file.file_name }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<p><strong>Максимальный балл:</strong> {{ assignment.max_score }}</p>
+
+<hr>
+
+<h3>Результат проверки:</h3>
+{% if submission.status == 'graded' %}
+    <p><strong>Оценка:</strong> {{ submission.score }} / {{ assignment.max_score }}</p>
+    <div class="border p-3 mb-3">
+        <strong>Комментарий преподавателя:</strong><br>
+        {{ submission.comment or '<em>Без комментария</em>'|safe }}
+    </div>
+{% elif submission.status == 'in_review' %}
+    <p class="text-warning">Работа находится на проверке. Оценка и комментарий появятся позже.</p>
+{% else %}
+    <p class="text-muted">Работа ещё не проверена.</p>
+{% endif %}
+
+<div class="mt-4">
+    <a href="{{ url_for('student.course_assignments', course_id=assignment.lesson.course_id) }}" class="btn btn-secondary">Назад к заданиям</a>
+    {% if submission.status in ['draft', 'submitted'] and not is_assignment_expired %}
+        <a href="{{ url_for('student.edit_submission', submission_id=submission.id) }}" class="btn btn-warning">Редактировать ответ</a>
+    {% endif %}
+</div>
+{% endblock %}

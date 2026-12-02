@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Задания курса</h1>
+<ul class="list-group">
+    {% for lesson_title, assignments in assignments_by_lesson.items() %}
+        <h3>{{ lesson_title }}</h3>
+        {% for ass in assignments %}
+            {% set student_subs = submissions_by_assign.get(ass.id, []) %}
+            {% set graded_scores = student_subs | selectattr('score', 'defined') | map(attribute='score') | reject('none') | list %}
+            {% set max_score = graded_scores | max if graded_scores else None %}
+            {% set last_submission = (student_subs | sort(attribute='submission_date', reverse=True))[:1] | first %}
+
+            <li class="list-group-item">
+                <strong>{{ ass.title }}</strong> (макс. балл: {{ ass.max_score }})<br>
+                Дедлайн: {{ ass.due_date.strftime('%d.%m.%Y %H:%M') }}<br>
+
+                <!-- Максимальная оценка -->
+                {% if max_score is not none %}
+                    <span class="badge bg-info">Макс. оценка: {{ max_score }}</span>
+                {% else %}
+                    <span class="badge bg-secondary">Оценок пока нет</span>
+                {% endif %}
+
+                <!-- Список всех ответов (свернуто, можно показать) -->
+                {% if student_subs %}
+                    <div class="mt-2">
+                        <strong>Все попытки ({{ student_subs|length }}):</strong>
+                        <ul class="list-unstyled ms-3">
+                            {% for sub in student_subs|sort(attribute='submission_date', reverse=True) %}
+                                <li class="mb-1">
+                                    <span class="badge bg-secondary">Статус: {{ sub.status }}</span>
+                                    {% if sub.score is not none %}
+                                        <span class="badge bg-success">Оценка: {{ sub.score }}</span>
+                                    {% endif %}
+                                    <span class="text-muted">от {{ sub.submission_date.strftime('%d.%m.%Y %H:%M') }}</span>
+                                    <!-- Ссылка на просмотр ответа (если нужно) -->
+                                    <a href="{{ url_for('student.view_submission', submission_id=sub.id) }}" class="btn btn-sm btn-outline-secondary ms-2">Просмотр</a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% else %}
+                    <div class="mt-2 text-muted">Нет ответов</div>
+                {% endif %}
+
+                <!-- Кнопки: Изменить последнюю работу / Добавить новую -->
+                {% set can_edit_last = false %}
+                {% if last_submission %}
+                    {% if last_submission.status in ['draft', 'submitted'] %}
+                        {% set can_edit_last = true %}
+                    {% endif %}
+                {% endif %}
+
+                {# Показываем "Добавить новую", если:
+                   1) нет ни одной работы, ИЛИ
+                   2) последняя работа проверяется (in_review) или уже оценена (graded) #}
+                {% set can_add_new = false %}
+                {% if not student_subs %}
+                    {% set can_add_new = true %}
+                {% elif last_submission and last_submission.status in ['in_review', 'graded'] %}
+                    {% set can_add_new = true %}
+                {% endif %}
+
+                {% if can_add_new and ass.due_date >= now %}
+                    <a href="{{ url_for('student.submit_assignment', assignment_id=ass.id) }}" class="btn btn-sm btn-primary mt-1">Добавить новую работу</a>
+                {% elif ass.due_date < now %}
+                    <span class="text-danger mt-1 d-inline-block">Дедлайн прошёл, новые ответы недоступны</span>
+                {% endif %}
+
+            </li>
+        {% endfor %}
+    {% endfor %}
+</ul>
+<a href="{{ url_for('student.dashboard') }}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

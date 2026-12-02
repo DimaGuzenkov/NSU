@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ ('Редактировать курс "%s"'|format(course.title)) if course else 'Создать курс' }}</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    {% if form.errors %}
+    <div class="alert alert-danger">
+        <ul class="mb-0">
+            {% for field_name, field_errors in form.errors.items() %}
+                {% for error in field_errors %}
+                    <li><strong>{{ form[field_name].label.text }}:</strong> {{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+    <div class="mb-3">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.subject.label(class="form-label") }}
+        {{ form.subject(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.max_students.label(class="form-label") }}
+        {{ form.max_students(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.difficulty_level.label(class="form-label") }}
+        {{ form.difficulty_level(class="form-select") }}
+    </div>
+    <div class="mb-3">
+        {{ form.start_date.label(class="form-label") }}
+        {{ form.start_date(class="form-control", type="date") }}
+    </div>
+    <div class="mb-3">
+        {{ form.end_date.label(class="form-label") }}
+        {{ form.end_date(class="form-control", type="date") }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", rows=6) }}
+    </div>
+    {{ form.submit(class="btn btn-primary", value='Сохранить' if course else 'Создать') }}
+    {% if course %}
+        <a href="{{ url_for('teacher.course_detail', course_id=course.id) }}" class="btn btn-secondary">Отмена</a>
+    {% else %}
+        <a href="{{ url_for('teacher.dashboard') }}" class="btn btn-secondary">Отмена</a>
+    {% endif %}
+</form>
+{% endblock %}

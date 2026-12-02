@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Работы студента {{ student.user.last_name }} {{ student.user.first_name }} по курсу "{{ course.title }}"</h2>
+<ul class="list-group">
+    {% for lesson in data %}
+        <h3>{{ lesson }}</h3>
+        {% for assignment in data[lesson] %}
+            <li class="list-group-item">
+                <strong>{{ assignment[0].title }}</strong><br>
+                Сданных решений: {{ assignment[1] or 'Нет решений' }}<br>
+                Максимальная оценка: {{ assignment[2] or 0 }}/{{ assignment[0].max_score }}
+                {% if assignment[1] %}
+                    <a href="{{ url_for('teacher.assignment_submissions', student_id=student.user.id, assignment_id=assignment[0].id) }}" class="btn btn-sm btn-warning float-end">Оценить</a>
+                {% endif %}
+            </li>
+        {% else %}
+        <li class="list-group-item">Нет сданных заданий.</li>
+        {% endfor %}
+    {% endfor %}
+</ul>
+<a href="{{ url_for('teacher.course_students', course_id=course.id) }}" class="btn btn-secondary mt-3">Назад к списку студентов</a>
+{% endblock %}

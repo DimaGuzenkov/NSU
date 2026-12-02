@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ ('Добавить задание к уроку "%s"'|format(lesson.title)) if not assignment else 'Редактирование задания' }}</h2>
+<form method="POST" enctype="multipart/form-data">
+    {% if form.errors %}
+  <div class="alert alert-danger">
+    <ul>
+    {% for field, errors in form.errors.items() %}
+      <li><strong>{{ form[field].label }}:</strong> {{ errors|join(', ') }}</li>
+    {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.title.label(class="form-label") }}
+        {{ form.title(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.description.label(class="form-label") }}
+        {{ form.description(class="form-control", rows=5) }}
+    </div>
+    <div class="mb-3">
+        {{ form.max_score.label(class="form-label") }}
+        {{ form.max_score(class="form-control") }}
+    </div>
+    <div class="mb-3">
+        {{ form.due_date.label(class="form-label") }}
+        {{ form.due_date(class="form-control", placeholder="2025-12-31 23:59:59") }}
+        <small class="text-muted">Формат: ГГГГ-ММ-ДД ЧЧ:ММ:СС</small>
+    </div>
+
+    <!-- Блок для загрузки / удаления файлов -->
+    {% include '_file_upload.html' with context %}
+
+    {{ form.submit(class="btn btn-success") }}
+    {% if lesson %}
+        <a href="{{ url_for('teacher.course_detail', course_id=lesson.course_id) }}" class="btn btn-secondary">Отмена</a>
+    {% else %}
+        <a href="{{ url_for('teacher.course_detail', course_id=assignment.lesson.course_id) }}" class="btn btn-secondary">Отмена</a>
+    {% endif %}
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h1>Отзывы на курс: {{ course.title }}</h1>
+        <p>Средний рейтинг: {{ avg_rating }} / 5</p>
+        <hr>
+        {% if ratings %}
+            {% for rating in ratings %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between">
+                        <h5 class="card-title">Оценка: {{ rating.rating }} / 5</h5>
+                        <small class="text-muted">{{ rating.rating_date.strftime('%d.%m.%Y') }}</small>
+                    </div>
+                    <p class="card-text">{{ rating.comment or 'Комментарий отсутствует' }}</p>
+                    <p class="card-text"><small>От: {{ rating.student.user.last_name }} {{ rating.student.user.first_name }}</small></p>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p>Пока нет отзывов на этот курс.</p>
+        {% endif %}
+        <a href="{{ url_for('student.course_detail', course_id=course.id) }}" class="btn btn-secondary">Назад к курсу</a>
+    </div>
+</div>
+{% endblock %}

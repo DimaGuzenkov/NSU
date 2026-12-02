@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Мои курсы</h1>
+<a href="{{ url_for('teacher.create_course') }}" class="btn btn-primary mb-3">Создать курс</a>
+
+{# Словарь для отображения названий статусов и стилей #}
+{% set status_info = {
+    'draft': {'title': 'Черновики', 'badge': 'bg-secondary'},
+    'planned': {'title': 'Запланированные', 'badge': 'bg-info'},
+    'active': {'title': 'Активные', 'badge': 'bg-success'},
+    'finished': {'title': 'Завершённые', 'badge': 'bg-dark'}
+} %}
+
+{# Перебираем все возможные статусы в нужном порядке #}
+{% for status, courses in [
+    ('draft', draft_courses),
+    ('planned', planned_courses),
+    ('active', active_courses),
+    ('finished', finished_courses)
+] %}
+    <div class="mt-4">
+        <h3>{{ status_info[status]['title'] }}</h3>
+        <div class="row">
+            {% if courses %}
+                {% for course in courses %}
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                {{ course.title }}
+                            </h5>
+                            <p class="card-text">{{ course.description[:100] }}...</p>
+                            <p><strong>Студентов:</strong> {{ course.enrollments|length }}</p>
+                            <a href="{{ url_for('teacher.course_detail', course_id=course.id) }}" class="btn btn-outline-primary">Управлять</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <p class="text-muted">Нет курсов в этой категории.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endfor %}
+{% endblock %}

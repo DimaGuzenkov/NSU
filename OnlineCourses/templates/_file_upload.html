@@ -1,0 +1,20 @@
+<div class="mb-3">
+    {{ form.files.label(class="form-label") }}
+    {{ form.files(class="form-control") }}
+    <small class="text-muted">Вы можете выбрать несколько новых файлов (старые останутся, если не отмечены для удаления).</small>
+</div>
+
+{% if existing_files %}
+<div class="mb-3">
+    <p><strong>Прикреплённые файлы (отметьте для удаления):</strong></p>
+    <ul>
+        {% for file in existing_files %}
+
+        <input type="checkbox" name="delete_files" value="{{ file.id }}" id="del_{{ file.id }}">
+        <label for="del_{{ file.id }}">{{ file.file_name }}</label>
+
+        {% endfor %}
+    </ul>
+    <small>Отметьте файлы, которые нужно удалить.</small>
+</div>
+{% endif %}

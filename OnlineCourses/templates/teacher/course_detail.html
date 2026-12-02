@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center">
+    <h1>{{ course.title }}</h1>
+    <div>
+        {% if course.status == 'draft' %}
+            <a href="{{ url_for('teacher.publish_course', course_id=course.id) }}" class="btn btn-success" title="Опубликовать">
+                <i class="bi bi-send"></i>
+            </a>
+            <a href="{{ url_for('teacher.edit_course', course_id=course.id) }}" class="btn btn-secondary" title="Редактировать">
+                <i class="bi bi-pencil"></i>
+            </a>
+            <a href="{{ url_for('teacher.delete_course', course_id=course.id) }}" class="btn btn-danger" onclick="return confirm('Удалить курс?')" title="Удалить">
+                <i class="bi bi-trash"></i>
+            </a>
+        {% elif course.status == 'planned' %}
+            <a href="{{ url_for('teacher.start_course', course_id=course.id) }}" class="btn btn-primary">Начать курс</a>
+        {% elif course.status == 'active' %}
+            <a href="{{ url_for('teacher.finish_course', course_id=course.id) }}" class="btn btn-warning">Завершить курс</a>
+        {% elif course.status == 'finished' %}
+            <span class="badge bg-secondary">Завершён</span>
+        {% endif %}
+    </div>
+</div>
+<p>{{ course.description }}</p>
+<p><strong>Предмет:</strong> {{ course.subject }} | <strong>Сложность:</strong> {{ course.difficulty_level }} | <strong>Макс. студентов:</strong> {{ course.max_students }}</p>
+<p><strong>Дата начала:</strong> {{ course.start_date.strftime('%d.%m.%Y') }}</p>
+
+<div class="mt-4">
+    <h2>Уроки</h2>
+    {% if course.status == 'draft' %}
+        <a href="{{ url_for('teacher.create_lesson', course_id=course.id) }}" class="btn btn-sm btn-primary" title="Добавить урок">
+            <i class="bi bi-plus"></i>
+        </a>
+    {% endif %}
+    <ul class="list-group mt-2">
+        {% for lesson in course.lessons|sort(attribute='order_number') %}
+        <li class="list-group-item">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div>
+                        <strong>Урок {{ lesson.order_number }}: {{ lesson.title }}</strong> ({{ lesson.duration or '?' }} мин)
+                    </div>
+                    {% if lesson.files %}
+                        <div class="mt-1">
+                            <small class="text-muted">Материалы урока:</small>
+                            {% for lf in lesson.files %}
+                                <a href="{{ url_for('download_file', file_id=lf.file.id) }}" class="ms-1">{{ lf.file.file_name }}</a>{% if not loop.last %}, {% endif %}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+                {% if course.status == 'draft' %}
+                    <div class="flex-shrink-0">
+                        <a href="{{ url_for('teacher.create_assignment', lesson_id=lesson.id) }}" class="btn btn-sm btn-info" title="Добавить задание">
+                            <i class="bi bi-plus"></i>
+                        </a>
+                        <a href="{{ url_for('teacher.edit_lesson', lesson_id=lesson.id) }}" class="btn btn-sm btn-secondary" title="Редактировать урок">
+                            <i class="bi bi-pencil"></i>
+                        </a>
+                        <a href="{{ url_for('teacher.delete_lesson', lesson_id=lesson.id) }}" class="btn btn-sm btn-danger" title="Удалить урок" onclick="return confirm('Удалить урок?')">
+                            <i class="bi bi-trash"></i>
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+        </li>
+        {% for assignment in lesson.assignments %}
+            <li class="list-group-item ps-5">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <div>
+                            Задание: <strong>{{ assignment.title }}</strong> (макс. балл: {{ assignment.max_score }}, дедлайн: {{ assignment.due_date.strftime('%d.%m.%Y %H:%M') }})
+                        </div>
+                        {% if assignment.files %}
+                            <div class="mt-1">
+                                <small class="text-muted">Материалы задания:</small>
+                                {% for af in assignment.files %}
+                                    <a href="{{ url_for('download_file', file_id=af.file.id) }}" class="ms-1">{{ af.file.file_name }}</a>{% if not loop.last %}, {% endif %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    {% if course.status != 'active' %}
+                        <div class="flex-shrink-0">
+                            <a href="{{ url_for('teacher.edit_assignment', assignment_id=assignment.id) }}" class="btn btn-sm btn-secondary" title="Редактировать задание">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a href="{{ url_for('teacher.delete_assignment', assignment_id=assignment.id) }}" class="btn btn-sm btn-danger" title="Удалить задание" onclick="return confirm('Удалить задание?')">
+                                <i class="bi bi-trash"></i>
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </li>
+        {% endfor %}
+        {% endfor %}
+    </ul>
+</div>
+
+{% if course.status != 'draft' %}
+<div class="mt-4">
+    <h2>Студенты курса</h2>
+    <a href="{{ url_for('teacher.course_students', course_id=course.id) }}" class="btn btn-info">Список студентов</a>
+</div>
+{% endif %}
+<a href="{{ url_for('teacher.dashboard') }}" class="btn btn-secondary mt-3">Назад</a>
+{% endblock %}

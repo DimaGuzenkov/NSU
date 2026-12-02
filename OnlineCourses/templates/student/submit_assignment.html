@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Сдача задания: {{ assignment.title }}</h2>
+<p>{{ assignment.description }}</p>
+{% if assignment.files %}
+    <div class="mt-2">
+        <small>Материалы задания:</small>
+        {% for af in assignment.files %}
+            <a href="{{ url_for('download_file', file_id=af.file.id) }}">{{ af.file.file_name }}</a>{% if not loop.last %}, {% endif %}
+        {% endfor %}
+    </div>
+{% endif %}
+
+<form method="POST" enctype="multipart/form-data">
+    {% if form.errors %}
+  <div class="alert alert-danger">
+    <ul>
+    {% for field, errors in form.errors.items() %}
+      <li><strong>{{ form[field].label }}:</strong> {{ errors|join(', ') }}</li>
+    {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+    {{ form.hidden_tag() }}
+
+    <div class="mb-3">
+        {{ form.answer_text.label(class="form-label") }}
+        {{ form.answer_text(class="form-control", rows=8) }}
+    </div>
+
+    {% include '_file_upload.html' with context %}
+
+    {{ form.submit(class="btn btn-success") }}
+    <a href="{{ url_for('student.course_assignments', course_id=assignment.lesson.course_id) }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}

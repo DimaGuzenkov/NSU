@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Оценка задания: {{ assignment.title }}</h2>
+<p><strong>Студент:</strong> {{ submission.student.user.last_name }} {{ submission.student.user.first_name }}</p>
+<p><strong>Ответ:</strong></p>
+<div class="border p-3 mb-3" style="white-space: pre-wrap;">{{ submission.answer_text or 'Нет текста' }}</div>
+{% if submission.files %}
+    <p><strong>Прикреплённые файлы:</strong></p>
+    <ul>
+        {% for sf in submission.files %}
+            <li><a href="{{ url_for('download_file', file_id=sf.file.id) }}" target="_blank">{{ sf.file.file_name }}</a></li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<p><strong>Максимальный балл:</strong> {{ assignment.max_score }}</p>
+<form method="POST">
+    <div class="mb-3">
+        <label for="score" class="form-label">Оценка</label>
+        <input type="number" class="form-control" id="score" name="score" min="0" max="{{ assignment.max_score }}" value="{{ submission.score }}">
+    </div>
+    <div class="mb-3">
+        <label for="comment" class="form-label">Комментарий преподавателя</label>
+        <textarea class="form-control" id="comment" name="comment" rows="4">{{ submission.comment }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('teacher.assignment_submissions', student_id=submission.student_id, assignment_id=assignment.id) }}" class="btn btn-secondary">Отмена</a>
+</form>
+{% endblock %}
